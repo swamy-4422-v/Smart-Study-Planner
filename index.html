@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <header class="header">
+    <h1>Smart Study Planner</h1>
+    <div class="header-meta">Plan • Track • Achieve</div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <div class="card">
+        <h2>Add / Edit Task</h2>
+        <form id="task-form">
+          <input type="hidden" id="task-id" value="">
+          <label>Subject</label>
+          <input id="subject" required placeholder="e.g., Mathematics" />
+          <label>Title / Topic</label>
+          <input id="title" required placeholder="e.g., Calculus - Limits" />
+          <label>Due Date & Time</label>
+          <input id="due" type="datetime-local" required />
+          <label>Priority</label>
+          <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <div class="row">
+            <button type="submit" class="btn primary">Save Task</button>
+            <button type="button" id="clear-btn" class="btn">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Filters & Progress</h2>
+        <div class="filters">
+          <label>Filter by status</label>
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="todo">To-Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+          <label>Filter by subject</label>
+          <input id="filter-subject" placeholder="Subject name" />
+          <div class="progress-row">
+            <div class="progress-label">Completion</div>
+            <div id="progress-bar" class="progress-bar">
+              <div id="progress-fill"></div>
+            </div>
+            <div id="progress-percent">0%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <h2>Tasks</h2>
+        <div id="tasks-list" class="tasks-list"></div>
+      </div>
+
+      <div class="card calendar-card">
+        <h2>Upcoming (7 days)</h2>
+        <div id="upcoming" class="upcoming"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="small">Tip: Click a task's status to cycle through To-Do → In Progress → Done</div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
